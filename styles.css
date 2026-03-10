@@ -1,0 +1,470 @@
+:root {
+  --bg: #090909;
+  --panel: #111111;
+  --panel-soft: #171717;
+  --milk: #f7f2e8;
+  --milk-strong: #fffaf2;
+  --green: #0f4d39;
+  --green-deep: #08261c;
+  --red: #c81d25;
+  --text: #f5f0e8;
+  --muted: rgba(247, 242, 232, 0.72);
+  --line: rgba(255, 255, 255, 0.08);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(200, 29, 37, 0.18), transparent 30rem),
+    linear-gradient(180deg, #050505 0%, #0b0b0b 52%, #101010 100%);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5, 5, 5, 0.45);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav {
+  width: min(1280px, calc(100% - 2rem));
+  margin: 0 auto;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--milk-strong);
+  background: linear-gradient(180deg, #1f1f1f, #101010);
+  border: 1px solid var(--line);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 0.7rem 1rem;
+  font: inherit;
+}
+
+main {
+  width: min(1320px, calc(100% - 1.25rem));
+  margin: 0 auto;
+  padding: 0.75rem 0 3rem;
+}
+
+.hero,
+.panel,
+.products,
+.section-intro {
+  margin-bottom: 1rem;
+}
+
+.hero {
+  min-height: calc(100vh - 90px);
+  position: relative;
+  overflow: hidden;
+  border-radius: 38px;
+  background: #060606;
+  box-shadow: var(--shadow);
+}
+
+.hero-media,
+.hero-overlay,
+.hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.34) contrast(1.05) saturate(0.8);
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.6)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0.52));
+}
+
+.hero-content,
+.hero-bricks {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  width: min(760px, calc(100% - 3rem));
+  padding: 7rem 0 0 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: var(--milk);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(4rem, 10vw, 7.8rem);
+  line-height: 0.92;
+}
+
+h2 {
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+h3 {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.hero-subtitle {
+  margin: 1rem 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--milk);
+}
+
+.hero-copy,
+.panel-copy p,
+.timeline-card p,
+.product-card p,
+.quote-brick p {
+  margin: 1.2rem 0 0;
+  max-width: 62ch;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.hero-bricks {
+  position: absolute;
+  left: 3rem;
+  right: 3rem;
+  bottom: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  gap: 1rem;
+}
+
+.hero-brick,
+.legacy-brick {
+  min-height: 160px;
+  padding: 1.4rem;
+  border-radius: 30px;
+  display: flex;
+  align-items: end;
+  font-size: 1.55rem;
+  font-weight: 800;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-brick::before,
+.hero-brick::after,
+.legacy-brick::before,
+.legacy-brick::after,
+.lego-frame::before,
+.lego-frame::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: inset 0 8px 14px rgba(255, 255, 255, 0.22);
+}
+
+.hero-brick::before,
+.legacy-brick::before,
+.lego-frame::before {
+  left: 18px;
+}
+
+.hero-brick::after,
+.legacy-brick::after,
+.lego-frame::after {
+  right: 18px;
+}
+
+.hero-brick.milk,
+.legacy-brick.milk {
+  background: linear-gradient(180deg, #fff9ef, #ece4d5);
+  color: #111111;
+}
+
+.hero-brick.green,
+.legacy-brick.green {
+  background: linear-gradient(180deg, #156549, var(--green-deep));
+}
+
+.hero-brick.red,
+.legacy-brick.red {
+  background: linear-gradient(180deg, #e23943, var(--red));
+}
+
+.section-intro {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.section-intro p {
+  margin: 0;
+  padding: 1.35rem;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  color: var(--milk);
+}
+
+.panel,
+.products {
+  padding: 2.5rem;
+  border-radius: 34px;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.96), rgba(22, 22, 22, 0.92));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.panel-copy {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.quote-brick,
+.timeline-card,
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+
+.quote-brick {
+  min-height: 280px;
+  padding: 2rem;
+  display: grid;
+  align-content: end;
+}
+
+.quote-mark,
+.year,
+.product-label {
+  display: inline-flex;
+  width: fit-content;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--milk);
+}
+
+.timeline {
+  grid-template-columns: 1fr;
+}
+
+.section-heading {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+}
+
+.timeline-grid,
+.product-grid,
+.legacy-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.timeline-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.timeline-card {
+  min-height: 260px;
+  padding: 1.8rem;
+  display: grid;
+  align-content: end;
+  gap: 0.8rem;
+}
+
+.products {
+  background:
+    radial-gradient(circle at top right, rgba(200, 29, 37, 0.16), transparent 18rem),
+    linear-gradient(180deg, rgba(17, 17, 17, 0.98), rgba(17, 17, 17, 0.9));
+}
+
+.product-grid {
+  grid-template-columns: 1.2fr 1fr 1fr;
+}
+
+.product-card {
+  min-height: 260px;
+  padding: 1.8rem;
+  display: grid;
+  align-content: end;
+  gap: 0.8rem;
+}
+
+.product-card-large {
+  grid-row: span 2;
+  min-height: 540px;
+  background:
+    linear-gradient(180deg, rgba(15, 77, 57, 0.22), rgba(8, 38, 28, 0.4)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+}
+
+.legacy-stack {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  .hero-bricks,
+  .section-intro,
+  .timeline-grid,
+  .product-grid,
+  .panel,
+  .legacy-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card-large {
+    min-height: 320px;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    width: min(100% - 1rem, 1280px);
+    flex-wrap: wrap;
+    padding: 0.65rem 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  main {
+    width: min(100% - 1rem, 1320px);
+  }
+
+  .hero {
+    min-height: 860px;
+  }
+
+  .hero-content {
+    width: min(100% - 2rem, 760px);
+    padding: 5rem 0 0 1.5rem;
+  }
+
+  .hero-bricks {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .panel,
+  .products {
+    padding: 1.6rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 15vw, 4.8rem);
+  }
+}
